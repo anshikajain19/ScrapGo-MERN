@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: scrapgo-college
+    runtime: node
+    plan: free
+    healthCheckPath: /health
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: node server/seed.js && npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: COLLEGE_DEMO
+        value: "true"
+      - key: MONGODB_URI
+        sync: false
+      - key: DEMO_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGOMS_DISABLE_POSTINSTALL
+        value: "1"

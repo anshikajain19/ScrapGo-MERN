@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 460">
+<defs>
+<g id="wheel"><circle r="42" fill="#142f27"/><circle r="27" fill="#99ada1"/><circle r="20" fill="#f8f5dd"/><circle r="10" fill="#31574b"/></g>
+<g id="box"><rect width="109" height="85" rx="3" fill="#d9964d"/><path d="M0 0h109l24 -14H26" fill="#ffe2a1"/><path d="M109 0l24 -14v85l-24 14" fill="#b66c34"/><path d="M45 34V0l24 -14h20L65 0v34l-10 -5" fill="#fff1bf"/><path stroke="#85432a" stroke-width="4" d="M9 64h24m-24 8h16"/></g>
+<g id="bottle"><path d="M0 0h22v20q14 10 14 24v85H-14V44Q-14 30 0 20" fill="#63c9ad"/><path d="M-14 56h50v42h-50" fill="#e7f9cf"/><rect x="-2" y="-5" width="26" height="12" rx="3" fill="#155440"/><path d="M-5 48q0 -13 10 -19" fill="none" stroke="white" stroke-width="4"/></g>
+<g id="leaf"><path d="M0 0Q-62 -53 -25 -103Q18 -66 0 0" fill="#5bb76a"/><path d="M0 0l-21 -78" stroke="#24643d" stroke-width="2"/></g>
+</defs>
+<circle cx="309" cy="246" r="209" fill="#d9f3ad"/>
+<circle cx="434" cy="104" r="44" fill="#ffcf62"/>
+<path fill="#fff" d="M96 128q0 -18 30 -18q20 -58 63 -8q35 -5 41 26M390 154q10 -22 32 -20q27 -35 52 0q39 -6 41 20"/>
+<path fill="#a4d58b" d="M47 351v-98h42v-68h41v87h30v-82q26 -61 53 0v88h134v-52h65v-38h48v62h37v-36h35v137"/>
+<use href="#leaf" transform="translate(90 367) rotate(-18)"/><use href="#leaf" transform="translate(90 367) rotate(32)"/><use href="#leaf" transform="translate(519 363) rotate(38) scale(1.3)"/><use href="#leaf" transform="translate(519 363) rotate(75)"/>
+<ellipse cx="305" cy="392" rx="273" ry="15" fill="#b7d8b5"/>
+<use href="#box" transform="translate(130 170) rotate(-9)"/><use href="#box" transform="translate(191 96) rotate(8) scale(.8)"/>
+<use href="#bottle" transform="translate(330 110) rotate(18)"/><use href="#bottle" transform="translate(285 138) rotate(-6)"/>
+<path fill="#1b4936" d="M87 320h433v40H87z"/>
+<rect x="82" y="211" width="294" height="130" rx="8" fill="#167044"/>
+<path fill="#259555" d="M82 211h294v15H82zm0 111h294v10H82z"/>
+<path fill="#daf79b" d="M137 293q-13 -45 43 -44q2 45 -37 47l25 -34z"/>
+<text x="186" y="288" font-family="Arial,sans-serif" font-size="39" font-weight="bold" letter-spacing="-2" fill="white">ScrapGo</text>
+<path d="M385 342V178q0 -13 14 -13h67q17 0 24 16l37 87q10 9 10 23v51" fill="#ffbe49"/>
+<path d="M403 253v-68h58q10 0 14 12l24 56" fill="#163f36"/>
+<path d="M409 245v-54h48l-33 54" fill="#42766a"/>
+<rect x="401" y="269" width="23" height="7" rx="3" fill="#324735"/><rect x="516" y="287" width="21" height="19" rx="4" fill="#fff9cc"/><rect x="498" y="329" width="50" height="22" rx="6" fill="#365449"/>
+<use href="#wheel" x="175" y="351"/><use href="#wheel" x="451" y="351"/>
+<use href="#box" transform="translate(36 334) scale(.74)"/>
+<path fill="#1f7847" d="M87 137l5 16 16 5-16 5-5 16-5-16-16-5 16-5M381 33l5 16 16 5-16 5-5 16-5-16-16-5 16-5M548 166l4 12 12 4-12 4-4 12-4-12-12-4 12-4"/>
+</svg>

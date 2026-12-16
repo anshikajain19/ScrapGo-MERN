@@ -1,0 +1,3 @@
+# Limitations
+
+This college build uses demonstration rates and manual verification. Locality matching is exact apart from case and trimming. Slots are future preferences with no capacity model. A collector must handle every line. Payment confirmation is reported by the collector. No email service or password recovery is configured. Data refreshes on navigation, focus or reload. The history view paginates in the browser after fetching scoped records. Photos are size and signature checked and stored inline. Large deployments need stricter image processing, server pagination and storage policies. Notifications and pickup writes are separate operations. The application has not had a production security assessment.

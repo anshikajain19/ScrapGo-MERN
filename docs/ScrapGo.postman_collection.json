@@ -1,0 +1,535 @@
+{
+  "info": {
+    "name": "ScrapGo local demo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "origin",
+      "value": "http://localhost:4000"
+    },
+    {
+      "key": "password",
+      "value": ""
+    },
+    {
+      "key": "category",
+      "value": ""
+    },
+    {
+      "key": "pickup",
+      "value": ""
+    },
+    {
+      "key": "user",
+      "value": ""
+    },
+    {
+      "key": "ticket",
+      "value": ""
+    },
+    {
+      "key": "rate",
+      "value": "15"
+    }
+  ],
+  "item": [
+    {
+      "name": "Sign in customer",
+      "request": {
+        "method": "POST",
+        "url": "{{origin}}/api/auth/login",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"customer@scrapgo.test\",\n  \"password\": \"{{password}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Read rates",
+      "request": {
+        "method": "GET",
+        "url": "{{origin}}/api/rates",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const c=pm.response.json().find(x=>x.name===\"Newspaper\");pm.collectionVariables.set(\"category\",c._id);pm.collectionVariables.set(\"rate\",c.rate);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Book",
+      "request": {
+        "method": "POST",
+        "url": "{{origin}}/api/pickups",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"date\": \"2099-01-01\",\n  \"slot\": \"12:00\",\n  \"items\": [\n    {\n      \"category\": \"{{category}}\",\n      \"qty\": 3,\n      \"rate\": {{rate}}\n    }\n  ],\n  \"location\": {\n    \"name\": \"Demo\",\n    \"house\": \"12\",\n    \"street\": \"Demo Lane\",\n    \"locality\": \"Kolar\",\n    \"mobile\": \"9000000000\",\n    \"city\": \"Bhopal\",\n    \"pin\": \"462016\"\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set(\"pickup\",pm.response.json()._id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sign in collector",
+      "request": {
+        "method": "POST",
+        "url": "{{origin}}/api/auth/login",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"collector@scrapgo.test\",\n  \"password\": \"{{password}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Queue",
+      "request": {
+        "method": "GET",
+        "url": "{{origin}}/api/available",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Accept",
+      "request": {
+        "method": "PATCH",
+        "url": "{{origin}}/api/pickups/{{pickup}}",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"Accept\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Scheduled",
+      "request": {
+        "method": "PATCH",
+        "url": "{{origin}}/api/pickups/{{pickup}}",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"Scheduled\"\n}"
+        }
+      }
+    },
+    {
+      "name": "On the Way",
+      "request": {
+        "method": "PATCH",
+        "url": "{{origin}}/api/pickups/{{pickup}}",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"On the Way\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Collected",
+      "request": {
+        "method": "PATCH",
+        "url": "{{origin}}/api/pickups/{{pickup}}",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"Collected\",\n  \"actual\": [\n    4\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "Completed",
+      "request": {
+        "method": "PATCH",
+        "url": "{{origin}}/api/pickups/{{pickup}}",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"Completed\",\n  \"method\": \"Cash\",\n  \"paid\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "Sign in customer",
+      "request": {
+        "method": "POST",
+        "url": "{{origin}}/api/auth/login",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"customer@scrapgo.test\",\n  \"password\": \"{{password}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Receipt",
+      "request": {
+        "method": "GET",
+        "url": "{{origin}}/api/pickups/{{pickup}}/receipt",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Review",
+      "request": {
+        "method": "PATCH",
+        "url": "{{origin}}/api/pickups/{{pickup}}",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"Review\",\n  \"rating\": 5\n}"
+        }
+      }
+    },
+    {
+      "name": "Profile",
+      "request": {
+        "method": "GET",
+        "url": "{{origin}}/api/me",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Inbox",
+      "request": {
+        "method": "GET",
+        "url": "{{origin}}/api/notifications",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Open support ticket",
+      "request": {
+        "method": "POST",
+        "url": "{{origin}}/api/tickets",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Demo question\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set(\"ticket\",pm.response.json()._id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sign in admin",
+      "request": {
+        "method": "POST",
+        "url": "{{origin}}/api/auth/login",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@scrapgo.test\",\n  \"password\": \"{{password}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Admin pickups",
+      "request": {
+        "method": "GET",
+        "url": "{{origin}}/api/pickups",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Admin analytics",
+      "request": {
+        "method": "GET",
+        "url": "{{origin}}/api/analytics",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Admin categories",
+      "request": {
+        "method": "GET",
+        "url": "{{origin}}/api/categories",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Admin users",
+      "request": {
+        "method": "GET",
+        "url": "{{origin}}/api/users",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Admin tickets",
+      "request": {
+        "method": "GET",
+        "url": "{{origin}}/api/tickets",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Reply",
+      "request": {
+        "method": "PATCH",
+        "url": "{{origin}}/api/tickets/{{ticket}}",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"response\": \"Thanks\",\n  \"status\": \"Resolved\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Logout",
+      "request": {
+        "method": "POST",
+        "url": "{{origin}}/api/logout",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    }
+  ]
+}

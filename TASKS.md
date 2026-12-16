@@ -1,0 +1,12 @@
+- [x] 1. Audit — only the specification was supplied.
+- [x] 2. Model users, rate history, jobs, notices and tickets.
+- [x] 3. Express API, sessions and permissions.
+- [x] 4. Public home, rates, authentication and estimator.
+- [x] 5. Booking, history and reviews.
+- [x] 6. Collector queue, measurement and settlement.
+- [x] 7. Administration, support, dashboards and CSV.
+- [x] 8. Connected views and role routing.
+- [x] 9. Responsive styling, mobile menus and form feedback.
+- [x] 10. ESLint, build, MongoDB integration and Chromium checks.
+- [x] 11. Numbered report, viva, walkthrough, setup, demo and Postman.
+- [x] 12. Same-origin deployment template. No public deployment.
